@@ -1,0 +1,34 @@
+# Personal boards, autosaves, backups & locks (NEVER commit user notes!)
+autosave.ink
+autosave.ink.*
+*.ink
+*.ink.bak
+*.ink.bak.*
+*.ink.lock
+
+# Compiled binaries & build intermediates (published via GitHub Releases)
+InkStudio.exe
+dist/
+*.obj
+*.res
+*.pdb
+*.ilk
+*.exp
+*.lib
+!src/WebView2LoaderStatic.lib
+
+# Local test logs & generated artifacts
+tests/results-*/
+tests/*.png
+tests/*.pdf
+tests/*.log
+__pycache__/
+*.py[cod]
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.vs/
+*.user

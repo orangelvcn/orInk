@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<style>
+:root{--ink:#3d3854;--muted:#69627f;--line:#e3def2;--accent:#7d57de;--deep:#6b45cc;--soft:#ede6ff;--hover:#f2f0fc;--navy:#39325f;--bright:#8a61eb;--red:#b73545;--pad:16px}
+*{box-sizing:border-box}
+body{margin:0;height:100vh;display:flex;flex-direction:column;background:#f7f6fc;color:var(--ink);font:14px/1.55 "Segoe UI","Microsoft YaHei UI",sans-serif}
+[hidden]{display:none!important}
+header,.row,footer{display:flex;gap:9px;align-items:center}
+header{padding:12px var(--pad);gap:11px;background:white;border-bottom:1px solid var(--line)}
+h1,h2,p{margin:0}h1{font-size:17px;line-height:1.45}h2{font-size:17px;margin:0 0 5px}
+.grow{flex:1;min-width:0}.sub,small{color:var(--muted);font-size:12px}
+#modelName{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.icon{display:block;flex:none;width:38px;height:38px}
+button,select,textarea,input{font:inherit;border:1px solid #d7d2e6;background:#fff;border-radius:9px;color:inherit;min-width:0;padding:7px 10px}
+button{cursor:pointer;font-size:13px;white-space:nowrap;font-weight:600;transition:background .12s,border-color .12s,color .12s}
+button:hover:not(:disabled),select:hover{background:var(--hover);border-color:#a894d9}
+button.primary{color:#fff;background:var(--accent);border-color:var(--accent);padding-inline:15px}
+button.primary:hover:not(:disabled){background:var(--bright);border-color:var(--bright)}
+button:active:not(:disabled){box-shadow:inset 0 0 0 100px #39325f1a}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:disabled,select:disabled{opacity:.5;cursor:default}
+input:not([type=checkbox]),select,textarea{width:100%}
+input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--soft)}
+textarea{display:block;resize:vertical}input[type=checkbox]{accent-color:var(--accent);vertical-align:middle;width:16px;height:16px;margin:0 4px 2px 0}
+label,summary{display:block;font-weight:600;font-size:13px;margin:12px 0 5px}
+#setup,#scroll{flex:1;min-height:0;overflow:auto;padding:var(--pad);scrollbar-color:#d0c8e5 transparent;scrollbar-width:thin}
+#setup{background:white}#setup>div,#setup>details{max-width:560px;margin-inline:auto}
+#setup .position{gap:14px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.position label{margin:0}#slot{background:#f7f6fc}
+#presets{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0}
+#presets button[aria-pressed=true]{background:var(--soft);border-color:#8c63e6;color:var(--deep)}
+#presets button[aria-pressed=true]:before{content:'✓';margin-right:6px}
+#suffix,#key+small{display:block;margin-top:3px}
+.models{display:flex;gap:10px}#thinking{width:37%}
+#setup input,#setup select{font-size:13px}
+details{margin:14px 0}summary{display:list-item;cursor:pointer;color:var(--deep)}
+.note{color:#514178;background:#f3efff;font-size:12px;border-radius:10px;margin:12px 0;padding:11px 13px;line-height:1.7}
+#board{flex:1;min-height:0;display:flex;flex-direction:column}
+#settings,#back,#clear,#forget,.plain{background:transparent;border-color:transparent;color:var(--muted);padding:6px 8px}
+#settings:hover,#back:hover,#clear:hover,.plain:hover{color:var(--deep);background:var(--hover)}
+#forget,#stop,.err{color:var(--red)}#forget:hover,#stop:hover{background:#fff1f1}
+#notice{padding:9px var(--pad);background:#fff3df;color:#813f0b;overflow-wrap:anywhere;max-height:24vh;overflow:auto}
+#controls,#composer{background:white;padding:12px var(--pad);border-bottom:1px solid var(--line)}
+#mode,#limit,#composer textarea{font-size:14px}
+#limit{margin-top:9px;font-size:13px}
+kbd{font:600 12px "Segoe UI",sans-serif;padding:1px 5px;border-radius:4px;background:#ffffff30;color:inherit;margin-left:8px}
+#empty{text-align:center;margin:clamp(12px,9vh,100px) auto 8px;max-width:310px;color:var(--muted)}
+#empty h2{color:var(--ink);margin:15px auto 7px}#empty .sub{margin-top:18px}
+.target{display:block;margin:auto;width:124px;height:96px}
+#source,.answer,.ask{background:white;border-radius:13px;border:1px solid var(--line);box-shadow:0 2px 5px #39325f06;padding:12px 15px;overflow-wrap:anywhere}
+#source{padding:8px 12px}#shotTitle{font-weight:600}
+#preview{display:block;width:100%;max-height:144px;object-fit:contain;margin:6px 0;cursor:zoom-in}#preview.big{max-height:none;cursor:zoom-out}
+.answer,.ask{margin-top:13px;font-size:15px;line-height:1.85}
+.ask{background:var(--soft);border:0;margin-left:26px;white-space:pre-wrap}
+.answer>.row{margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #edeaf6}
+.body{white-space:pre-wrap}.byline{color:var(--deep);font-weight:600;font-size:13px}
+.err{font-size:13px}
+math{font-family:"Cambria Math",math;font-size:1.12em}.katex-display,.katex{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.katex-display{display:block;padding:8px 0;line-height:normal}
+.katex{display:inline-block;vertical-align:middle;padding-block:.14em}
+#composer{border-top:1px solid var(--line);border-bottom:none}
+#agentOptions label{font-size:12px;margin:0 0 6px;color:var(--deep)}#agentPrivacy{display:block;margin-bottom:6px}#tasks{display:flex;padding:3px;border-radius:10px;background:#f2effa;margin-bottom:9px;gap:3px}
+#tasks button{font-size:12px;flex:1;background:transparent;border:0;color:var(--muted);padding:5px 0;border-radius:8px}
+#tasks button[aria-pressed=true]{background:white;color:var(--deep);box-shadow:0 1px 4px #38235820}
+#tasks button:hover{color:var(--deep)}
+.proposal{padding:4px 0;white-space:normal}
+.proposal textarea,.proposal input{font-size:14px;line-height:1.7;margin:6px 0 10px}
+.proposal textarea{min-height:105px}
+.proposal button{display:block;margin-top:10px;width:100%}
+.proposal div{font-size:14px;margin:3px 0}
+#composer textarea{resize:none}footer{margin-top:9px}
+.plot{border-top:1px solid var(--line);margin-top:12px;white-space:normal;padding:10px 0 5px}
+.plot canvas{width:100%;height:auto;display:block;margin-bottom:8px}
+.plot textarea{font:13px/1.5 Consolas,monospace;margin:9px 0}
+#plot{background:var(--soft);color:var(--deep);border-color:#dbcdf9;padding-inline:15px}#plot:hover{background:#e1d7fc}
+@media(max-width:360px){:root{--pad:11px}.answer{padding:10px}.row,footer{gap:6px}button,button.primary,#plot{padding-inline:9px}#tasks button{padding-inline:0}#source{padding:7px}#presets button{padding-inline:4px}.models{display:block}#thinking{width:100%}}
+@media(max-height:540px){header{padding-block:6px}.icon{width:32px;height:32px}#controls,#composer{padding-block:7px}#composer textarea{height:40px}#empty{margin-top:0}.target{width:76px;height:57px}#empty h2{margin-block:6px}#empty .sub{margin-top:8px}}
+</style></head>
+<body>
+<header><svg class="icon" viewBox="0 0 38 38" aria-hidden="true">
+<rect width="38" height="38" rx="11" fill="#39325f"/><path d="M10 27L24 11" stroke="#cbb8ff" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M16 27H28" stroke="white" stroke-width="2.2" stroke-linecap="round"/></svg><div class="grow"><h1>解题助手</h1><div id="modelName" class="sub">教师专用</div></div>
+<button id="settings" hidden>接口设置</button><button id="back" hidden>返回</button></header>
+<div role="status" id="notice" hidden></div>
+<section id="setup" hidden>
+<div class="row position"><label for="slot">配置位置</label><select class="grow" id="slot"></select></div>
+<div>
+<h2>连接识图模型</h2><p class="sub">选择服务商自动填入参数，或手动配置兼容接口。</p>
+<div id="presets"><button id="deepseek">DeepSeek 官方</button><button id="openai">OpenAI 官方</button><button id="gemini">Gemini 官方</button><button id="qwen">通义千问 VL</button></div><label for="api">接口协议</label><select id="api">
+<option value="chat">OpenAI 兼容 · Chat Completions</option>
+<option value="responses">OpenAI · Responses</option>
+<option value="gemini">Google Gemini · 原生接口</option>
+<option value="claude">Anthropic Claude · Messages</option></select>
+<label for="base">API 地址</label><input id="base" type="url" autocomplete="off" spellcheck="false" maxlength="2048">
+<div class="sub" id="suffix"></div>
+<div class="models"><div class="grow"><label for="model">视觉模型 ID</label><input id="model" autocomplete="off" spellcheck="false" maxlength="256"></div>
+<div id="thinking" hidden><label for="effort">思考强度</label><select id="effort">
+<option value="auto">服务商默认</option><option value="none">关闭</option><option value="low">低</option>
+<option value="high">高</option><option value="max">最高</option></select></div></div>
+<label for="key">API 密钥</label><input id="key" type="password" autocomplete="new-password" maxlength="4096">
+<small>仅当前 Windows 账户可解密。更换地址或协议需重填。</small>
+<details><summary>高级设置</summary><label for="prompt">系统提示词</label><textarea id="prompt" rows="4" maxlength="4096" spellcheck="false"></textarea>
+<label><input id="stream" type="checkbox"> 流式显示回答</label></details></div>
+<div class="note"><strong>开启后，框选题目，松笔即发送。</strong>框内的公开笔迹、图片和讲义会发给所选服务商。发送文字和画图也会调用接口，追问会附带题图与近期对话。请避开个人信息，服务商可能收费。</div>
+<div class="row"><button class="primary grow" id="save">保存并启用自动发送</button><button id="forget">删除配置</button></div>
+</section>
+<section id="board" hidden>
+<div id="controls">
+<div class="row"><select id="mode" aria-label="解题模式" class="grow"><option>快速解题</option><option>详细解析</option><option>一题多解</option><option>批改过程</option><option>启发提示</option><option>举一反三</option></select>
+<button id="pick" class="primary">框选新题<kbd id="pickKeys"></kbd></button></div>
+<input id="limit" autocomplete="off" placeholder="解法要求（可选），如只用初中几何" maxlength="512"></div>
+<div id="scroll">
+<div id="empty">
+<svg class="target" viewBox="0 0 124 96" aria-hidden="true">
+<rect x="5" y="4" width="114" height="88" rx="14" fill="#ede6ff"/>
+<path d="M36 18H20V33M88 18H104V33M36 78H20V63M88 78H104V63" fill="none" stroke="#7d57de" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M36 69Q62 69 88 26Z" fill="#cbb8ff"/>
+<path d="M36 69Q62 69 88 26" fill="none" stroke="#7d57de" stroke-width="2.5"/>
+<path d="M36 69L88 26" stroke="#c98a28" stroke-width="2.5"/>
+<circle cx="36" cy="69" r="3.2" fill="#39325f"/><circle cx="88" cy="26" r="3.2" fill="#39325f"/></svg>
+<h2>框住要讲的题目</h2><p><span id="pickPrompt">在画布框住题目后松笔发送。</span><br>也可以在下方输入题目或绘图要求。</p>
+<p class="sub">私人层不会发送，按 Esc 可停止解题。<br>投屏时请只分享学生窗口。</p></div>
+<div id="source" hidden><div class="row"><small class="grow" id="shotTitle">本题截图 · 点击放大</small><button id="clear">清空</button><button id="retry">重新解答</button></div><img id="preview" alt="发送给模型的题图" draggable="false"></div>
+<div id="thread" aria-live="polite"></div></div>
+<div id="composer"><div id="tasks" aria-label="助手任务">
+<button id="chat" aria-pressed="true">解题绘图</button><button id="autonomous" aria-pressed="false">手写答题</button><button id="write" aria-pressed="false">出题上板</button><button id="configure" aria-pressed="false">配置软件</button></div>
+<div id="agentOptions" hidden><div class="row"><label><input type="checkbox" id="zones">限定题区和答区</label><label><input type="checkbox" id="autoPlay">写完回放</label></div></div>
+<small id="agentPrivacy" hidden>每轮发送公开画面，可自动翻页、书写和插空。最多 24 次请求，可能收费。按 Esc 或落笔接管。</small><textarea id="input" maxlength="2048" rows="2" placeholder="输入题目或绘图要求，例如画 y=x 与 y=x² 之间的区域" spellcheck="false"></textarea>
+<footer><small class="grow" id="hint">Enter 发送 · 请核对答案</small><button id="plot">画图</button><button class="primary" id="ask">发送</button><button id="stop" hidden>停止　Esc</button></footer></div>
+</section>
+<script>/*KATEX*/</script>
+<script>/*PLOT*/</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id), post=(action,obj={})=>window.chrome.webview.postMessage({action,generation,slot:config?.slot,...obj})
+const presets={chat:['https://api.openai.com/v1','gpt-4.1-mini','/chat/completions'],responses:['https://api.openai.com/v1','gpt-4.1-mini','/responses'],gemini:['https://generativelanguage.googleapis.com/v1beta','gemini-2.5-flash','/models/…'],claude:['https://api.anthropic.com/v1','claude-sonnet-4-5','/messages']}
+let config, busy=false, answer='', box, label, generation='', timer=0, started=0, first=0
+function toggle(id,on){$(id).hidden=!on}
+function status(text=''){$('notice').textContent=text;toggle('notice',!!text)}
+function endpoint(){
+ const api=$('api').value, same=config.api===api&&config.base===$('base').value.trim()
+ $('key').placeholder=same&&config.hasKey?'已加密保存，留空沿用':'输入 API Key，本机服务可留空'
+ let deep=false
+ try{deep=api==='chat'&&new URL($('base').value).hostname==='api.deepseek.com'}catch{}
+ toggle('thinking',deep)
+ const base=$('base').value.trim().replace(/\/+$/,'')
+ for(const [id,url] of Object.entries({deepseek:'https://api.deepseek.com',openai:presets.chat[0],gemini:presets.gemini[0],qwen:'https://dashscope.aliyuncs.com/compatible-mode/v1'}))
+  $(id).setAttribute('aria-pressed',String(base===url && api===(id==='gemini'?'gemini':'chat')))
+ $('suffix').textContent='含版本路径，自动补齐 '+presets[api][2]
+}
+$('api').onchange=()=>{
+ const p=presets[$('api').value];$('base').value=p[0];$('model').value=p[1];$('key').value='';endpoint()
+}
+$('base').oninput=()=>{$('key').value='';endpoint()}
+$('deepseek').onclick=()=>{
+ $('api').value='chat';$('base').value='https://api.deepseek.com';$('model').value='deepseek-flash';$('key').value='';endpoint()
+}
+$('openai').onclick=()=>{$('api').value='chat';$('api').onchange()}
+$('gemini').onclick=()=>{$('api').value='gemini';$('api').onchange()}
+$('qwen').onclick=()=>{
+ $('api').value='chat';$('base').value='https://dashscope.aliyuncs.com/compatible-mode/v1'
+ $('model').value='qwen-vl-plus';$('key').value='';endpoint()
+}
+$('slot').onchange=()=>{
+ $('key').value='';$('save').disabled=true
+ post('slot',{slot:$('slot').value})
+}
+function configure(data){
+ $('slot').replaceChildren(...Array.from({length:5},(_,i)=>new Option(data['slot'+i],String(i))))
+ $('slot').value=data.slot;$('save').disabled=false
+ $('effort').value=data.effort
+ if(data.editing && !config?.editing)$('setup').scrollTop=0
+ config=data;status()
+ for(const id of ['api','base','model','prompt','mode','limit'])$(id).value=data[id]
+ $('key').value='';$('stream').checked=data.stream;endpoint()
+ $('modelName').textContent=data.editing?'教师专用':data.model+'  ·  '+new URL(data.base).hostname
+ toggle('setup',data.editing);toggle('board',!data.editing);toggle('back',data.editing&&data.saved)
+ toggle('settings',!data.editing);toggle('forget',data.occupied);$('forget').textContent='删除配置'
+}
+$('save').onclick=()=>{
+ const values={stream:$('stream').checked,effort:$('effort').value}
+ for(const id of ['api','base','model','prompt','key'])values[id]=$(id).value.trim()
+ post('save',values);$('key').value=''
+}
+$('forget').onclick=()=>{if($('forget').textContent==='确认删除')post('forget');else $('forget').textContent='确认删除'}
+for(const id of ['settings','back','pick','clear','retry','stop'])$(id).onclick=()=>post(id)
+$('preview').onclick=()=>$('preview').classList.toggle('big')
+window.addEventListener('blur',()=>{
+ if(config&&!config.editing&&!busy&&$('limit').value.trim()!==config.limit)prefs()
+})
+function prefs(){
+ config.limit=$('limit').value.trim()
+ post('prefs',{mode:$('mode').value,limit:config.limit})
+}
+$('mode').onchange=prefs;$('limit').onchange=prefs
+let task='',activeTask=''
+const taskName=()=>activeTask?$(activeTask).textContent:$('mode').value
+function choose(kind){
+ task=kind
+ for(const k of ['chat','autonomous','write','configure'])$(k).setAttribute('aria-pressed',String(k===(task||'chat')))
+ toggle('agentPrivacy',task==='autonomous');toggle('agentOptions',task==='autonomous')
+ $('zones').onchange=()=>choose('autonomous')
+ $('agentPrivacy').textContent=$('zones').checked?'依次框题和答区，松笔发送两框内容。只在答区书写，最多 24 轮，可能收费。':'每轮发送公开画面，可自动翻页、书写和插空。最多 24 次请求，可能收费。按 Esc 或落笔接管。'
+ $('input').placeholder=task==='autonomous'?'例如，解左边第 1 题，把推导写在右边空白处':task==='write'?'例如，给高一学生出一道求二次函数最值的题，不含答案':task==='configure'?'例如，改用紫色钢笔，笔宽 4，框题备用键设为 F15':
+   $('preview').hasAttribute('src')?'追问或纠正识别，例如第二项是 x³，重新计算':'输入题目或绘图要求，例如画 y=x 与 y=x² 之间的区域'
+ $('ask').textContent=task==='autonomous'?($('zones').checked?'授权并框选':'授权并开始'):task==='write'?'生成题卡':task?'生成方案':'发送'
+ toggle('plot',!task&&!busy)
+ $('hint').textContent=task==='autonomous'?'Esc 随时接管':task?'单独发送文字 · 确认后生效':'Enter 发送 · 请核对答案'
+}
+for(const k of ['chat','autonomous','write','configure'])$(k).onclick=()=>{choose(k==='chat'?'':k);$('input').focus()}
+function ask(){
+ const text=$('input').value.trim()
+ if(task==='autonomous'){
+  if(!busy&&text)post('autonomous',{text,zones:$('zones').checked,autoPlay:$('autoPlay').checked})
+  return
+ }
+ if(!busy&&text){post(task?'agentAsk':'ask',{text,kind:task});$('input').value=''}
+}
+$('ask').onclick=ask
+$('plot').onclick=()=>{
+ if(!busy){
+  const input=$('input')
+  if(!$('empty').hidden&&!input.value.trim()){input.focus();return}
+  input.value=('请画出本题的数学示意图，标注边界和关键点。'+input.value.trim()).slice(0,2048)
+  ask()
+ }
+}
+$('input').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&task!=='autonomous'){e.preventDefault();ask()}}
+let pickCodes=[],classCodes=[]
+document.addEventListener('keydown',e=>{
+ if(!config)return
+ const vk=e.keyCode||(/^F([1-9]|1\d|2[0-4])$/.test(e.key)?111+Number(e.key.slice(1)):0)
+ const code=vk|(e.ctrlKey?256:0)|(e.shiftKey?512:0)|(e.altKey?1024:0)
+ if(vk&&(pickCodes.includes(code)||classCodes.includes(code))&&!e.defaultPrevented&&!e.isComposing&&!e.metaKey&&!config.editing&&!e.target.closest?.('input,textarea,select,[contenteditable]')){
+  e.preventDefault()
+  if(!e.repeat&&!busy)post(pickCodes.includes(code)?'pick':'classKey',{code})
+  return
+ }
+ if(e.key==='Escape'&&!e.isComposing&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&!e.metaKey){
+  if(busy)post('stop');else if(config.editing&&config.saved)post('back')
+ }
+})
+function setBusy(b){
+ busy=b
+ for(const id of ['settings','retry','pick','ask','mode','limit','chat','autonomous','write','configure','clear','zones','autoPlay'])$(id).disabled=b
+ toggle('plot',!b&&!task);toggle('ask',!b);toggle('stop',b)
+ $('hint').textContent=b?'正在生成…':task==='autonomous'?'Esc 随时接管':task?'单独发送文字 · 确认后生效':'Enter 发送 · 请核对答案'
+ for(const btn of document.querySelectorAll('.proposal button'))btn.disabled=b
+}
+function add(parent,tag,cls,text){
+ const el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el
+}
+const plotFence=/```(inkplot|json)\s*([\s\S]*?)(```|$)/gi
+function format(el,text,partial=false){
+ el.replaceChildren()
+ let start=0,count=0
+ for(const m of text.matchAll(plotFence)){
+  if(m[1].toLowerCase()!=='inkplot'&&!/"(?:regions|curves|segments|parametric|polar)"\s*:/.test(m[2]))continue
+  prose(el,text.slice(start,m.index))
+  if(partial)add(el,'small','',m[3]?'示意图已接收，回答结束后绘制。':'正在接收图形参数…')
+  else if(++count>3)add(el,'small','','每条回答最多显示 3 张图。')
+  else if(m[3])plotCard(el,m[2])
+  else {
+   try{JSON.parse(m[2]);plotCard(el,m[2])}
+   catch{add(el,'div','err','图形参数未接收完整，请追问“请补全示意图”。')}
+  }
+  start=m.index+m[0].length
+ }
+ prose(el,text.slice(start))
+}
+function copyAnswer(button,raw){
+ const text=raw.replace(plotFence,(m,lang,body)=>lang.toLowerCase()==='inkplot'||/"(?:regions|curves|segments|parametric|polar)"\s*:/.test(body)?'':m).trim()
+ if(!text){status('本条只有图形，请使用插入当前层');return}
+ const area=add(document.body,'textarea','','')
+ area.style.cssText='position:fixed;left:-9999px;top:0'
+ area.value=text;area.select()
+ try{button.textContent=document.execCommand('copy')?'已复制':'复制失败'}
+ catch{button.textContent='复制失败'}
+ finally{area.remove();setTimeout(()=>button.textContent='复制解析',1600)}
+}
+function proposal(el,raw,kind){
+ el.replaceChildren()
+ const card=add(el,'section','proposal','')
+ let build
+ if(kind==='write'){
+  add(card,'small','','可编辑标题和正文，题卡将以图片插入当前层。')
+  const title=add(card,'input','','');title.value='课堂练习';title.maxLength=48;title.setAttribute('aria-label','题卡标题')
+  const text=add(card,'textarea','','');text.value=raw.trim();text.rows=6;text.maxLength=1200;text.setAttribute('aria-label','题卡正文')
+  build=()=>({action:'write',title:title.value.trim(),text:text.value.trim()})
+ }else{
+  let data
+  const names={color:'笔色',pen:'笔型',width:'笔宽',guide:'书写参考线',theme:'底色',shapeHold:'长按转图形',pressure:'笔锋压感',shortcuts:'快捷键'}
+  try{
+   const start=raw.indexOf('{'),end=raw.lastIndexOf('}')
+   if(start<0 || end<start)throw Error()
+   data=JSON.parse(raw.slice(start,end+1))
+   for(const k of Object.keys(data))if(data[k]===null)delete data[k]
+   if(data.action==='configure')delete data.action
+   if(!Object.keys(data).length||Object.keys(data).some(k=>!Object.hasOwn(names,k)))throw Error()
+  }catch{add(card,'div','err','没有可用的设置方案，请换一种说法。');return}
+  for(const [k,v] of Object.entries(data)){
+   if(k==='shortcuts'&&v&&typeof v==='object'){
+    for(const [n,pair] of Object.entries(v))add(card,'div','',n+'　'+(Array.isArray(pair)?pair.map(k=>k||'未绑定').join(' / '):pair||'未绑定'))
+   }else add(card,'div','',names[k]+'　'+(v===true?'开':v===false?'关':String(v)))
+  }
+  build=()=>({...data,action:'configure'})
+ }
+ const button=add(card,'button','primary',kind==='write'?'预览题卡':'核对设置改动')
+ button.onclick=()=>{if(!busy)post('agent',{json:JSON.stringify(build())})}
+}
+function finish(complete=true){
+ clearTimeout(timer);timer=0
+ setBusy(false)
+ if(activeTask){
+  if(complete)proposal(box,answer,activeTask)
+  else box.textContent='生成未完成，未应用任何改动。'
+  return
+ }
+ format(box,answer)
+ const text=answer,copy=add(label.parentElement,'button','plain','复制解析')
+ copy.onclick=()=>copyAnswer(copy,text)
+}
+function prose(el,text,depth=0,budget={left:256}){
+ const parts=/\\\[([\s\S]*?)\\\]|\\\(([\s\S]*?)\\\)|\$\$([\s\S]*?)\$\$|(?<![\\$])\$(?![\s$]|\d[\d,.]*\s*(?:[，。元]|美元))([^\n$]+?)(?<!\s)\$(?!\d)|\*\*([^\n]+?)\*\*|^#{1,4} (.+)$/gm
+ let i=0
+ for(const m of text.matchAll(parts)){
+  if(--budget.left<0)break
+  el.append(text.slice(i,m.index));i=m.index+m[0].length
+  if(m[5]||m[6]){
+   const inner=m[5]||m[6],strong=add(el,'strong','')
+   if(depth<3)prose(strong,inner,depth+1,budget)
+   else strong.textContent=inner
+   continue
+  }
+  const span=add(el,'span','',m[0])
+  try{
+   const tex=m[1]??m[2]??m[3]??m[4]
+   if(tex.length<=4096)katex.render(tex,span,{output:'mathml',displayMode:m[1]!=null||m[3]!=null,trust:false,maxExpand:300,maxSize:15,throwOnError:true})
+  }catch{span.textContent=m[0]}
+ }
+ el.append(text.slice(i))
+}
+function scrollEnd(){$('scroll').scrollTop=$('scroll').scrollHeight}
+window.chrome.webview.addEventListener('message',({data:d})=>{
+ if(d.action==='config'||d.action==='clear')generation=d.generation
+ if(d.generation!==generation)return
+ const list=$('thread'),scroll=$('scroll')
+ switch(d.action){
+ case 'shortcuts':
+  classCodes=d.classroom||[]
+  pickCodes=[Number(d.first),Number(d.second)].filter(Boolean)
+  $('pickKeys').textContent=d.label.length<=10?d.label:''
+  $('pickKeys').hidden=!$('pickKeys').textContent
+  $('pickPrompt').textContent=(d.label?'在画布按 '+d.label+'，':'点击「框选新题」，')+'框住题目后松笔发送。'
+  break
+ case 'config':configure(d);break
+ case 'notice':status(d.text);break
+ case 'writer':setBusy(d.running);status(d.text);break
+ case 'clear':
+  clearTimeout(timer);timer=0;status();setBusy(false);list.replaceChildren();$('preview').removeAttribute('src')
+  answer='';box=label=null;choose('')
+  $('input').value='';$('input').placeholder='输入题目或绘图要求，例如画 y=x 与 y=x² 之间的区域'
+  toggle('empty',true);toggle('source',false);$('scroll').scrollTop=0;break
+ case 'image':
+  toggle('source',true);toggle('empty',false);toggle('preview',true);toggle('retry',true);$('preview').className=''
+  $('shotTitle').textContent='本题截图 · 点击放大'
+  $('input').placeholder='追问或纠正识别，例如第二项是 x³，重新计算' 
+  $('preview').src='data:image/png;base64,'+d.image;choose('');break
+ case 'start':{
+  activeTask=d.task||'';status();setBusy(true);answer='';started=performance.now();first=0
+  if(!$('preview').hasAttribute('src')){
+   toggle('source',true);toggle('empty',false);toggle('preview',false);toggle('retry',false)
+   $('shotTitle').textContent='文字对话 · 未附题图'
+  }
+  if(d.fresh)list.replaceChildren()
+  else add(list,'div','ask',d.question)
+  if(activeTask && $('preview').hasAttribute('src'))$('shotTitle').textContent='解题截图 · 未附在本次请求中'
+  else if($('preview').hasAttribute('src'))$('shotTitle').textContent='本题截图 · 点击放大'
+  while(list.children.length>17){list.children[1].remove();list.children[1].remove()}
+  const a=add(list,'div','answer','');label=add(add(a,'div','row',''),'div','byline grow',taskName()+'  ·  等待回答');box=add(a,'div','body','')
+  scrollEnd();break}
+ case 'answer':{
+  const follow=scroll.scrollHeight-scroll.clientHeight-scroll.scrollTop<64
+  answer+=d.text
+  const elapsed=(performance.now()-started)/1000
+  if(!first&&d.text)first=elapsed
+  label.textContent=taskName()+(d.done?' · '+elapsed.toFixed(1)+' 秒':'  ·  生成中')
+  if(d.done){
+   finish(!d.error)
+   if(first)label.title='首字 '+first.toFixed(2)+' 秒'
+   if(d.error)add(box.parentNode,'div','err',d.error)
+  }else if(!timer){
+   timer=setTimeout(()=>{
+    timer=0
+    const atEnd=scroll.scrollHeight-scroll.clientHeight-scroll.scrollTop<64
+    if(activeTask)box.textContent=activeTask==='write'?answer:'正在整理设置方案…'
+    else format(box,answer,true)
+    if(atEnd)scrollEnd()
+   },240)
+  }
+  if(follow)scrollEnd()
+  break}
+ case 'stop':if(busy){label.textContent='已停止';finish(false)};break
+ }
+})
+post('ready')
+</script></body></html>

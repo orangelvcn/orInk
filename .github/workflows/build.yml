@@ -1,0 +1,39 @@
+name: Build & Verify (Windows x64)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Build InkStudio.exe (C++20 / Direct2D)
+        shell: cmd
+        run: .\build.bat
+
+      - name: Run inkplot expression & math tests
+        shell: pwsh
+        run: node tests/plot.js
+
+      - name: Run core C++ regression tests
+        shell: cmd
+        run: |
+          .\build.bat test
+          .\build.bat audit
+          .\build.bat review
+
+      - name: Upload InkStudio.exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: InkStudio-win64
+          path: |
+            InkStudio.exe
+            inkstudio_mcp.py
+          if-no-files-found: error

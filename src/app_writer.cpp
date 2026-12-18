@@ -208,7 +208,7 @@ LRESULT InkApp::ExchangeAgent(const COPYDATASTRUCT& data){
     using namespace handwriting;
     S raw(static_cast<const wchar_t*>(data.lpData),data.cbData/2);
     if(raw.size()<35 || raw[32]!=L'\n' || raw.substr(0,32).find_first_not_of(L"0123456789abcdef")!=S::npos)return 2;
-    auto name=L"Local\\InkStudio-"+raw.substr(0,32);
+    auto name=L"Local\\orInk-"+raw.substr(0,32);
     winrt::handle mapping{OpenFileMappingW(FILE_MAP_WRITE,FALSE,name.c_str())};
     if(!mapping)return 2;
     constexpr DWORD size=6*1024*1024;

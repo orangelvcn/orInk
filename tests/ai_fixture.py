@@ -206,7 +206,7 @@ def bridge(proc):
             break
         time.sleep(.05)
     assert int(Path("mcp.start").read_text())==proc.pid
-    script = Path(__file__).resolve().parents[1] / "inkstudio_mcp.py"
+    script = Path(__file__).resolve().parents[1] / "orink_mcp.py"
     with subprocess.Popen([sys.executable,'-I',str(script),'--pid',str(proc.pid)], stdin=subprocess.PIPE,stdout=subprocess.PIPE) as mcp:
         def rpc(method, **params):
             mcp.stdin.write(json.dumps(dict(id=1,jsonrpc="2.0",method=method,params=params)).encode()+b'\n')
@@ -257,7 +257,7 @@ if __name__ == '__main__':
     Path('plot_cases.json').write_bytes(Path(__file__).with_name('plot_cases.json').read_bytes())
     with ThreadingHTTPServer(('127.0.0.1', 0), Mock) as server:
         threading.Thread(target=server.serve_forever, daemon=True).start()
-        with subprocess.Popen([str(Path('InkStudio.exe').resolve()), str(server.server_port)]) as proc:
+        with subprocess.Popen([str(Path('orInk.exe').resolve()), str(server.server_port)]) as proc:
             try:
                 bridge(proc)
                 proc.wait(timeout=90)

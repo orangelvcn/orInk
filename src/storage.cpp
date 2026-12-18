@@ -121,7 +121,7 @@ bool DocumentLock::Acquire(const std::wstring& path, HWND owner) {
                 DWORD size{};
                 wchar_t name[64]{};
                 if (ReadFile(reader, &window, sizeof(window), &size, nullptr) && size == sizeof(window) &&
-                    GetClassNameW(window, name, 64) && wcscmp(name, L"InkStudioMainWnd") == 0) {
+                    GetClassNameW(window, name, 64) && wcscmp(name, L"orInkMainWnd") == 0) {
                     if (IsIconic(window)) ShowWindowAsync(window, SW_RESTORE);
                     SetForegroundWindow(window);
                 }
@@ -137,14 +137,14 @@ bool DocumentLock::Acquire(const std::wstring& path, HWND owner) {
 }
 
 std::wstring TemporaryFileName(const std::wstring& path) {
-    return NativePath(Sibling(path,L".inkstudio-",L".tmp"));
+    return NativePath(Sibling(path,L".orink-",L".tmp"));
 }
 
 std::wstring ChooseInkFile(HWND owner, bool save) {
     wchar_t buf[32768]{};
     OPENFILENAMEW ofn{sizeof(ofn)};
     ofn.hwndOwner = owner;
-    ofn.lpstrFilter = save ? L"InkStudio 板书 (*.ink)\0*.ink\0\0" :
+    ofn.lpstrFilter = save ? L"orInk 板书 (*.ink)\0*.ink\0\0" :
         L"板书和备份 (*.ink, *.ink.bak)\0*.ink;*.ink.bak;*.ink.bak.previous;*.ink.bak.pending\0\0";
     ofn.lpstrFile = buf;
     ofn.lpstrDefExt = L"ink";
@@ -153,7 +153,7 @@ std::wstring ChooseInkFile(HWND owner, bool save) {
     if (save ? GetSaveFileNameW(&ofn) : GetOpenFileNameW(&ofn)) {
         if (auto ext = wcsrchr(buf, L'.'); ext && !_wcsicmp(ext, L".ink")) return buf;
         if (!save && IsBackupPath(buf)) return buf;
-        MessageBoxW(owner, L"请选择 .ink 格式的板书文件。", L"InkStudio", MB_ICONWARNING);
+        MessageBoxW(owner, L"请选择 .ink 格式的板书文件。", L"orInk", MB_ICONWARNING);
     }
     return {};
 }

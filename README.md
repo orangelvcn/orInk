@@ -1,25 +1,25 @@
 <div align="center">
 
-# ✦ InkStudio
+# ✦ orInk
 
 **纯血 C++20 / Direct2D 打造的极速 Windows 教学手写白板**
 
 *1.6 MB 单文件 · 零锯齿压感手感 · 81 项自定义快捷键 · 原生手写 Agent & 逐笔回放 · 本机无端口 MCP*
 
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-5B35C6?style=flat-square&logo=windows)](https://github.com/orangelvcn/InkStudio/releases)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-5B35C6?style=flat-square&logo=windows)](https://github.com/orangelvcn/orInk/releases)
 [![Language](https://img.shields.io/badge/C%2B%2B-20%20%7C%20Direct2D-08AF92?style=flat-square)](./src)
-[![Size](https://img.shields.io/badge/Single%20EXE-~1.6%20MB-7954D8?style=flat-square)](https://github.com/orangelvcn/InkStudio/releases)
+[![Size](https://img.shields.io/badge/Single%20EXE-~1.6%20MB-7954D8?style=flat-square)](https://github.com/orangelvcn/orInk/releases)
 [![MCP](https://img.shields.io/badge/MCP-Portless%20Stdio-0EA5E9?style=flat-square)](./docs/Agent.md)
 [![License](https://img.shields.io/badge/License-MIT-F59E0B?style=flat-square)](./LICENSE)
-[![Build](https://github.com/orangelvcn/InkStudio/actions/workflows/build.yml/badge.svg)](https://github.com/orangelvcn/InkStudio/actions/workflows/build.yml)
+[![Build](https://github.com/orangelvcn/orInk/actions/workflows/build.yml/badge.svg)](https://github.com/orangelvcn/orInk/actions/workflows/build.yml)
 
-[⬇ 下载最新成品 (Releases)](https://github.com/orangelvcn/InkStudio/releases) · [📖 完整使用说明](./使用说明.md) · [🤖 Agent 与 MCP 指南](./docs/Agent.md) · [🛠 从源码构建](#从源码构建)
+[⬇ 下载最新成品 (Releases)](https://github.com/orangelvcn/orInk/releases) · [📖 完整使用说明](./使用说明.md) · [🤖 Agent 与 MCP 指南](./docs/Agent.md) · [🛠 从源码构建](#从源码构建)
 
 </div>
 
 ---
 
-**InkStudio** 是一款专为**线上家教、网课直播与 PDF 讲义批注**设计的原生 Windows 手写白板。老师可以用数位笔丝滑板书、给学生投送零干扰纯净画面、在私人层保留演算草稿，还可以让原生手写 Agent 备课落笔并在课上**逐笔 / 按步骤回放演示**。
+**orInk** 是一款专为**线上家教、网课直播与 PDF 讲义批注**设计的原生 Windows 手写白板。老师可以用数位笔丝滑板书、给学生投送零干扰纯净画面、在私人层保留演算草稿，还可以让原生手写 Agent 备课落笔并在课上**逐笔 / 按步骤回放演示**。
 
 > **纯粹离线、零登录、零订阅**：书写、PDF 讲义批注、双窗投屏、逐笔回放、本地数学绘图均**完全离线可用**；AI 解题、手写答题与本机 MCP 均为按需授权开启，密钥由 Windows DPAPI 本机加密保存。
 
@@ -36,7 +36,7 @@
 | **🖋 极致压感手感** | Direct2D 干湿分层零锯齿渲染 · 零收缩 Taubin 保角平滑 · 钢笔 / 圆珠笔 / 压感粉笔 · 停笔 450ms 自动拟合标准图形 · 左上角靠近自动隐身工具提示 |
 | **🎯 笔侧键星盘 & 快捷键** | 侧键四向快划（撤销/重做/回笔/橡皮）+「请抬笔」防误写保护 + 0.28s 10 向环形菜单；`Ctrl+,` **81 项全自定义快捷键**（主/备双键、冲突交换、**JSON 导入导出迁移**、AI 面板课堂键透传） |
 | **🤖 原生手写 Agent & 回放** | **限定题区和答区**双框隔离 · 骨架字形落墨与分式/根号排版 · 参数错误最多自动纠错 2 次 · **写完自动回放** · `F11` 回放、`←/→` 逐笔步进、`Shift+←/→` 按解题步骤跳步与每步自动暂停 |
-| **🔌 本机无端口 MCP** | 内置 [`inkstudio_mcp.py`](./inkstudio_mcp.py)（仅用 Python 标准库，零开放网络端口），支持外部桌面 Agent 观察画板、预览落点、批量落墨、插空与请求改设置 |
+| **🔌 本机无端口 MCP** | 内置 [`orink_mcp.py`](./orink_mcp.py)（仅用 Python 标准库，零开放网络端口），支持外部桌面 Agent 观察画板、预览落点、批量落墨、插空与请求改设置 |
 | **📺 双窗零干扰授课** | `F8` 独立学生纯净窗 · `F9` 冻结防剧透（设备重建仍保冻结帧）· `F10` 教师私人层 · `M` 透视/遮挡幕布 · `L` 渐隐激光笔 · `G` 聚光灯 · 课堂倒计时 |
 | **📐 讲义批注 & 安全绘图** | `I` 键原地撕开讲义解题空白 · 400 页 PDF 96 MiB 显存预算流式加载 · **原生 C++ 矢量 PDF 导出**（99.85% 笔锋还原，无 Python 可用）· `inkplot` 零 `eval` 本地数学绘图 · 9 套可编辑矢量模板 · 三槽 `.bak` 原子防丢 |
 
@@ -44,9 +44,9 @@
 
 ## 🚀 快速上手：用一份讲义开始上课
 
-1. **打开白板**：从 [Releases](https://github.com/orangelvcn/InkStudio/releases) 下载 `InkStudio.exe` 放进任意有写入权限的目录，双击即用。首次教程按 `Esc` 跳过，随时按 `F1` 重看。
+1. **打开白板**：从 [Releases](https://github.com/orangelvcn/orInk/releases) 下载 `orInk.exe` 放进任意有写入权限的目录，双击即用。首次教程按 `Esc` 跳过，随时按 `F1` 重看。
 2. **给这节课建档**：按 `Ctrl+N` 新建独立板书（例如 `高数-二重积分.ink`）。按 `Ctrl+O` 导入 PDF，或直接把讲义拖进画布；临时加题可用 `Ctrl+V` 粘贴截图。
-3. **开启双窗共享**：按 `F8` 打开「InkStudio · 学生画面」，在腾讯会议 / OBS 中**只共享学生窗口**，彻底隔离教师工具栏、私人层、手势框与 AI 面板。
+3. **开启双窗共享**：按 `F8` 打开「orInk · 学生画面」，在腾讯会议 / OBS 中**只共享学生窗口**，彻底隔离教师工具栏、私人层、手势框与 AI 面板。
 4. **丝滑边写边讲**：按 `L` 用自动淡出的激光笔圈条件，按 `B` 或侧键上划回到普通笔；题目之间写不下时，按 `I` 在分隔处向下拖出空白区。
 5. **发课后资料**：按 `Ctrl+Shift+P` 导出批注 PDF（同名自动提示另存编号副本，保护原件）；只需发一道题时，按 `S` 套索圈选公开笔迹后 `Ctrl+C` 直接贴进聊天窗口。
 
@@ -116,7 +116,7 @@
 
 按 `Q`、`F7` 或侧键星盘「框题」，用笔框住任意题目（含学生手写过程），松笔即向已配置的视觉模型（支持 **OpenAI Chat / Responses、DeepSeek、Google Gemini 原生、Anthropic Claude**，5 组 DPAPI 加密槽位）发起流式解题或批改，全程仅教师可见。
 
-输入绘图要求点击「画图」，模型只输出结构化 JSON 参数，由 InkStudio 在**本机零 `eval` 离线计算**函数、参数方程、极坐标与二重积分阴影，支持本地微调重绘后一键插入板书：
+输入绘图要求点击「画图」，模型只输出结构化 JSON 参数，由 orInk 在**本机零 `eval` 离线计算**函数、参数方程、极坐标与二重积分阴影，支持本地微调重绘后一键插入板书：
 
 <p align="center">
   <img src="./docs/integral.png" alt="inkplot 本地绘制的二重积分区域 D 示意图" width="440" />
@@ -153,9 +153,9 @@
 ## 🗂 项目源码结构
 
 ```text
-InkStudio/
+orInk/
 ├── build.bat                    # 一键编译与五套 C++ 回归测试入口
-├── inkstudio_mcp.py             # 本机零端口 Windows stdio MCP 服务（纯 Python 标准库）
+├── orink_mcp.py                 # 本机零端口 Windows stdio MCP 服务（纯 Python 标准库）
 ├── README.md                    # 项目总览
 ├── 使用说明.md                  # 完整中文使用手册
 ├── docs/                        # Agent 指南与实拍界面截图
@@ -181,13 +181,13 @@ InkStudio/
 
 环境要求：**Windows x64**、支持 C++20 的 **Visual Studio 2022 / Build Tools**（安装「使用 C++ 的桌面开发」工作负载与 Windows SDK）。
 
-在项目根目录打开 PowerShell（构建前先关闭正在运行的 InkStudio）：
+在项目根目录打开 PowerShell（构建前先关闭正在运行的 orInk）：
 
 ```powershell
 .\build.bat
 ```
 
-编译成功后会在根目录生成最新的 `InkStudio.exe`。
+编译成功后会在根目录生成最新的 `orInk.exe`。
 
 ### 自动化回归验证
 

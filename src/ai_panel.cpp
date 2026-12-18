@@ -133,15 +133,15 @@ struct Panel::State:std::enable_shared_from_this<State>{
 #ifdef AI_TEST
         x=-12000;y=-12000;
 #endif
-        window=CreateWindowExW(WS_EX_TOOLWINDOW,wc.lpszClassName,L"InkStudio   ·   AI 解题助手    /    教师端",
+        window=CreateWindowExW(WS_EX_TOOLWINDOW,wc.lpszClassName,L"orInk   ·   AI 解题助手    /    教师端",
             WS_OVERLAPPED|WS_CAPTION|WS_SYSMENU|WS_THICKFRAME|WS_CLIPCHILDREN,
             x,y,width,height,owner,nullptr,wc.hInstance,this);
-        if(!window){failed=true;MessageBoxW(owner,L"无法打开解题面板",L"InkStudio",MB_ICONERROR);return;}
+        if(!window){failed=true;MessageBoxW(owner,L"无法打开解题面板",L"orInk",MB_ICONERROR);return;}
         SetTimer(window,2,20000,nullptr);
         try{
             PWSTR root=nullptr;
             winrt::check_hresult(SHGetKnownFolderPath(FOLDERID_LocalAppData,0,nullptr,&root));
-            S dir=S(root)+L"\\InkStudio\\WebView2";CoTaskMemFree(root);
+            S dir=S(root)+L"\\orInk\\WebView2";CoTaskMemFree(root);
 #ifdef AI_TEST
             wchar_t cwd[32768]{};GetCurrentDirectoryW(32768,cwd);dir=S(cwd)+L"\\WebView2";
 #endif
@@ -257,7 +257,7 @@ struct Panel::State:std::enable_shared_from_this<State>{
             s.prompt=L"按要求编写一张课堂题卡。只输出正文，不带标题，不要 Markdown 或 LaTeX，数学符号用 Unicode。"
                      L"控制在 240 字和 10 行内。除非要求解析，否则不含解答。";
         else{
-            s.prompt=LR"(把需求转成 InkStudio 配置。只输出单个 JSON 对象，只含明确要求的键，禁止附加说明或代码。例如
+            s.prompt=LR"(把需求转成 orInk 配置。只输出单个 JSON 对象，只含明确要求的键，禁止附加说明或代码。例如
 {"color":"紫笔","width":4.5,"pen":"钢笔","theme":"墨绿黑板","guide":true,"pressure":true,"shapeHold":false,"shortcuts":{"直线工具":"Ctrl+J","AI 框选解题":["Q","F15"]}}
 color 可选黑笔、紫笔、红笔、荧光笔。width 1 到 60。pen 可选钢笔、圆珠笔、粉笔。theme 可选浅色纸张、墨绿黑板、深灰夜览。guide 参考线，pressure 压感，shapeHold 长按转图形。shortcuts 可指定主键字符串或按主键、备用键顺序的双元素数组，空字符串清除两键，数组中空字符串只清对应键。支持 PageUp、PageDown、Delete、Left、Right、Up、Down、F1 至 F24 及 Ctrl、Shift、Alt 组合。最多 10 个动作，不用 Esc、空格和 Ctrl+逗号。无法完成则返回空对象。动作名必须来自以下列表：)";
             for(auto& entry:KeyMap::entries){s.prompt+=entry.label;s.prompt+=L"、";}

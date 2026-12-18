@@ -240,7 +240,7 @@ struct InkRegression {
         a.Redo();
         test("R3 Same-color action preserves redo",d.strokes.size()==2);
     }
-    // Generated fixture adapted from InkStudio tests/audit.cpp.
+    // Generated fixture adapted from orInk tests/audit.cpp.
     static void CreateLecture(const std::wstring& path, bool swap=false, int count=400) {
         std::ofstream file(path, std::ios::binary);
         file << "%PDF-1.4\n";

@@ -48,7 +48,7 @@ struct InkRegression {
         CHECK(!SaveDocumentBinary(doc,path));
         CHECK(LoadDocumentBinary(a.m_renderer, check, path) && check.strokes.size() == 200001);
         CHECK(LoadDocumentBinary(a.m_renderer, check, path + L".bak") && check.strokes.size() == 200000);
-        auto exe = GetExeDir() + L"\\InkStudio.exe";
+        auto exe = GetExeDir() + L"\\orInk.exe";
         auto args = L"\"" + exe + L"\" --lock-test";
         STARTUPINFOW start{sizeof(start)};
         PROCESS_INFORMATION child{};

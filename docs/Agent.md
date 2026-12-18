@@ -1,4 +1,4 @@
-# 用 InkStudio 备课和讲题
+# 用 orInk 备课和讲题
 
 ## 先试一道题
 
@@ -28,15 +28,15 @@
 ```json
 {
   "mcpServers": {
-    "inkstudio": {
+    "orink": {
       "command": "python",
-      "args": ["-I", "F:\\InkStudio\\inkstudio_mcp.py"]
+      "args": ["-I", "C:\\path\\to\\orInk\\orink_mcp.py"]
     }
   }
 }
 ```
 
-1. 启动 InkStudio，在「文件 → 本机 Agent · 公开画板读写」授权一次。当前应处于公开层，无幕布，且没有正在操作的手势。多个画板时，在参数中增加 "--pid" 和目标进程号。
+1. 启动 orInk，在「文件 → 本机 Agent · 公开画板读写」授权一次。当前应处于公开层，无幕布，且没有正在操作的手势。多个画板时，在参数中增加 "--pid" 和目标进程号。
 2. 在客户端要求模型「先观察画板，预览书写效果，再写入并复查，结束时解除授权」。本机 Agent 使用自己的模型连接。普通网页版聊天不会自动连接到这台电脑。
 3. 调用 finish_board、在画板按 Esc，或在「文件」里再次点击已勾选的本机 Agent 结束。授权期间同一桌面有权限的其他本机进程也可以调用接口，请仅在可信环境中使用。外部客户端决定是否发送图像到远程服务。接口不提供密钥、私人图像、任意脚本执行或文件访问。
 
@@ -49,7 +49,7 @@
 | insert_space | 从 y 向下插入高度 height，单位为画面高度的千分之一。下方的页面与公开笔迹随之移动，私人笔迹留在原坐标 |
 | undo_board | 仅能撤销当前任务最近一步 |
 | get_settings | 返回可用动作名称、快捷键和笔型等设置 |
-| configure_inkstudio | 请求修改偏好，返回 pending_teacher_confirmation 代表等待教师核对 |
+| configure_orink | 请求修改偏好，返回 pending_teacher_confirmation 代表等待教师核对 |
 | finish_board | 结束本机授权 |
 
 ## 坐标和示例
@@ -74,11 +74,11 @@
 
 - 文字按换行符分行，使用本机字体。公式模式支持单行分式、根号、`x^2`、`x_i` 和花括号上下标。多字符请加花括号。其余数学符号直接使用 Unicode，数学斜体等会转成普通字形，部分表情可能显示为方框。此处仅支持部分 LaTeX 语法。复杂排版可拆成多个区域并用路径补线。
 - 支持 black、blue、red、purple。每个路径点含 x、y，可再给 0.05 到 1 的压感。线宽按画面高度千分比，范围 0.5 到 24。straight 为 true 时使用等宽折线。模型手写能力和识别准确性取决于所接模型，请在演示前核对。
-- get_settings 按动作名返回主键、备用键组成的数组。每次 configure_inkstudio 最多传 10 个动作。单个非空字符串只改主键，`""` 清空两键。传数组会同时指定两个槽位，例如 `["Q",""]` 保留 Q 作为主键并清除备用键。支持 PageUp、Delete、Ctrl+Left 等写法。冲突会拒绝整项请求，教师确认后才应用。
+- get_settings 按动作名返回主键、备用键组成的数组。每次 configure_orink 最多传 10 个动作。单个非空字符串只改主键，`""` 清空两键。传数组会同时指定两个槽位，例如 `["Q",""]` 保留 Q 作为主键并清除备用键。支持 PageUp、Delete、Ctrl+Left 等写法。冲突会拒绝整项请求，教师确认后才应用。
 
 ```json
 {
-  "name": "configure_inkstudio",
+  "name": "configure_orink",
   "arguments": {
     "pen": "钢笔", "color": "紫笔", "width": 4.5, "guide": true,
     "shortcuts": {"AI 框选解题": ["Q", "F15"]}
@@ -89,6 +89,6 @@
 也可以将工具请求保存为 UTF-8 文件。命令行读取同样的 name 和 arguments，输出元数据，仅 inspect_board 和 preview_board 可附带 --png 写出图片。目标已存在或命令不支持图片时，会在调用画板前拒绝该请求。
 
 ```powershell
-python -I F:\InkStudio\inkstudio_mcp.py --send request.json --png preview.png
+python -I orink_mcp.py --send request.json --png preview.png
 ```
 

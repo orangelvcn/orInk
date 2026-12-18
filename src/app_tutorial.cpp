@@ -3,9 +3,9 @@
 namespace ink {
 namespace {
 #ifdef AI_TEST
-const std::wstring guideKey=L"Software\\InkStudioTourTest-"+std::to_wstring(GetCurrentProcessId());
+const std::wstring guideKey=L"Software\\orInkTourTest-"+std::to_wstring(GetCurrentProcessId());
 #else
-const std::wstring guideKey=L"Software\\InkStudio";
+const std::wstring guideKey=L"Software\\orInk";
 #endif
 bool SeenGuide(){
     DWORD seen=0,size=sizeof(seen);

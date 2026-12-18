@@ -7,7 +7,7 @@
 #include <commdlg.h>
 
 namespace ink {
-inline UINT NativeClip(){return RegisterClipboardFormatW(L"InkStudio.SelectedInk.2");}
+inline UINT NativeClip(){return RegisterClipboardFormatW(L"orInk.SelectedInk.2");}
 inline UINT PngClip(){return RegisterClipboardFormatW(L"PNG");}
 struct ClipScope {
     bool opened;

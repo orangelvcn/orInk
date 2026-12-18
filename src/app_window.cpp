@@ -12,13 +12,13 @@ bool InkApp::Init(HINSTANCE hInst, int show) {
     wc.lpfnWndProc = StaticWndProc;
     wc.hInstance = hInst;
     wc.hCursor = LoadCursorW(nullptr, IDC_ARROW);
-    wc.lpszClassName = L"InkStudioMainWnd";
+    wc.lpszClassName = L"orInkMainWnd";
     if (!RegisterClassExW(&wc)) return false;
 
     m_hwnd = CreateWindowExW(
         WS_EX_NOREDIRECTIONBITMAP | WS_EX_ACCEPTFILES,
         wc.lpszClassName,
-        L"InkStudio · 原生极速手写板",
+        L"orInk · 原生极速手写板",
         WS_OVERLAPPEDWINDOW,
         CW_USEDEFAULT, CW_USEDEFAULT, 1440, 900,
         nullptr, nullptr, hInst, this
@@ -32,7 +32,7 @@ bool InkApp::Init(HINSTANCE hInst, int show) {
     RECT rc{};
     GetClientRect(m_hwnd, &rc);
     if (!m_renderer.Init(m_hwnd, UINT(std::max<LONG>(1, rc.right - rc.left)), UINT(std::max<LONG>(1, rc.bottom - rc.top)), dpiScale)) {
-        MessageBoxW(m_hwnd, L"Direct2D / DirectComposition 初始化失败。", L"InkStudio", MB_ICONERROR);
+        MessageBoxW(m_hwnd, L"Direct2D / DirectComposition 初始化失败。", L"orInk", MB_ICONERROR);
         return false;
     }
 

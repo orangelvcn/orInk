@@ -1,4 +1,4 @@
-name: Release InkStudio (Windows x64)
+name: Release orInk (Windows x64)
 
 on:
   push:
@@ -21,7 +21,7 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v4
 
-      - name: Build InkStudio.exe
+      - name: Build orInk.exe
         shell: cmd
         run: .\build.bat
 
@@ -37,11 +37,11 @@ jobs:
         run: |
           $tag = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME } else { "${{ inputs.tag }}" }
           New-Item -ItemType Directory -Path dist\bundle\docs, dist\bundle\licenses -Force | Out-Null
-          Copy-Item InkStudio.exe, inkstudio_mcp.py, README.md, 使用说明.md, LICENSE dist\bundle\
+          Copy-Item orInk.exe, orink_mcp.py, README.md, 使用说明.md, LICENSE dist\bundle\
           Copy-Item docs\Agent.md dist\bundle\docs\
           Copy-Item src\WebView2-LICENSE.txt, src\WebView2-NOTICE.txt, src\KaTeX-LICENSE.txt dist\bundle\licenses\
-          Compress-Archive -Path dist\bundle\* -DestinationPath "dist\InkStudio-$tag-win64.zip" -Force
-          Copy-Item InkStudio.exe, inkstudio_mcp.py dist\
+          Compress-Archive -Path dist\bundle\* -DestinationPath "dist\orInk-$tag-win64.zip" -Force
+          Copy-Item orInk.exe, orink_mcp.py dist\
           $hashes = Get-ChildItem dist -File | ForEach-Object {
             $h = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower()
             "$h  $($_.Name)"
@@ -53,25 +53,25 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_type == 'tag' && github.ref_name || inputs.tag }}
-          name: InkStudio ${{ github.ref_type == 'tag' && github.ref_name || inputs.tag }}
+          name: orInk ${{ github.ref_type == 'tag' && github.ref_name || inputs.tag }}
           generate_release_notes: true
           body: |
-            ## ✨ InkStudio — 原生极速 Windows 教学手写白板
+            ## ✨ orInk — 原生极速 Windows 教学手写白板
 
             纯血 C++20 / Direct2D / DirectComposition 单文件可执行程序（约 **1.6 MB**），零运行时依赖（AI 面板按需使用系统内置 WebView2），开箱即用。
 
             ### 📦 下载说明
-            - **`InkStudio.exe`**：单文件免安装版，放进任意有写入权限的目录双击即可使用。
-            - **`InkStudio-*-win64.zip`**：完整绿色包（含 `InkStudio.exe`、`inkstudio_mcp.py` 本地无端口 MCP 脚本及中文使用文档）。
+            - **`orInk.exe`**：单文件免安装版，放进任意有写入权限的目录双击即可使用。
+            - **`orInk-*-win64.zip`**：完整绿色包（含 `orInk.exe`、`orink_mcp.py` 本地无端口 MCP 脚本及中文使用文档）。
             - **`SHA256SUMS.txt`**：文件完整性校验值。
 
             ### 🚀 核心亮点
             - **极致压感手感**：Direct2D 干湿分层零锯齿、零收缩 Taubin 保角平滑、停笔 450ms 自动拟合标准图形、靠近自动隐身工具提示。
             - **笔侧键手势 & 81 项自定义快捷键**：四向快划 +「请抬笔」防误写 + 0.28s 10 向环形星盘；`Ctrl+,` 支持主/备双键、冲突交换及 JSON 导入导出迁移。
-            - **原生手写 Agent & 逐笔/按步回放**：限定题区和答区、骨架字形落墨与分式根号排版、参数自动纠错、写完自动回放、`←/→` 逐笔步进与 `Shift+←/→` 按步暂停演示；并支持零端口本机 MCP（`inkstudio_mcp.py`）。
+            - **原生手写 Agent & 逐笔/按步回放**：限定题区和答区、骨架字形落墨与分式根号排版、参数自动纠错、写完自动回放、`←/→` 逐笔步进与 `Shift+←/→` 按步暂停演示；并支持零端口本机 MCP（`orink_mcp.py`）。
             - **双窗零干扰投屏 & 本地数学绘图**：`F8` 学生纯净窗、`F9` 冻结、`F10` 私人层、`M` 幕布、`I` 键 PDF 空间折叠、原生 C++ 矢量 PDF 导出、离线 `inkplot` 数学绘图与三槽 `.bak` 原子防丢。
           files: |
-            dist/InkStudio.exe
-            dist/InkStudio-*-win64.zip
-            dist/inkstudio_mcp.py
+            dist/orInk.exe
+            dist/orInk-*-win64.zip
+            dist/orink_mcp.py
             dist/SHA256SUMS.txt

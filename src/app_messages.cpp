@@ -480,7 +480,7 @@ LRESULT InkApp::HandleMessage(UINT msg, WPARAM wp, LPARAM lp) {
             FinishGesture();
             if (!FlushDocument()) {
                 if (MessageBoxW(m_hwnd, L"自动保存失败。仍要退出并放弃未保存的笔迹吗？",
-                        L"InkStudio", MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2) != IDYES) return 0;
+                        L"orInk", MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2) != IDYES) return 0;
             }
             CancelImport();
             StopExports();

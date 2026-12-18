@@ -28,7 +28,7 @@ void InkApp::ToggleProject(bool visible) {
     WNDCLASSW wc{};wc.hInstance=GetModuleHandleW(nullptr);wc.lpfnWndProc=StudentProc;
     wc.lpszClassName=L"InkStudentView";wc.hCursor=LoadCursorW(nullptr,IDC_ARROW);
     RegisterClassW(&wc);
-    lesson.student=CreateWindowExW(WS_EX_APPWINDOW,wc.lpszClassName,L"InkStudio · 学生画面",
+    lesson.student=CreateWindowExW(WS_EX_APPWINDOW,wc.lpszClassName,L"orInk · 学生画面",
         WS_OVERLAPPEDWINDOW,CW_USEDEFAULT,CW_USEDEFAULT,960,600,nullptr,nullptr,wc.hInstance,this);
     if(!lesson.student){ShowToast(L"学生窗口创建失败");return;}
     lesson.frozen=false;

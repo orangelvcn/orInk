@@ -7,7 +7,7 @@ if not defined vs exit /b 1
 call "%vs%\VC\Auxiliary\Build\vcvars64.bat" >nul
 if errorlevel 1 exit /b 1
 set "root=%~dp0"
-set "out=%TEMP%\InkStudio-%RANDOM%-%RANDOM%"
+set "out=%TEMP%\orInk-%RANDOM%-%RANDOM%"
 mkdir "%out%" || exit /b 1
 cd /d "%out%" || exit /b 1
 set "lesson="
@@ -43,7 +43,7 @@ if "%subsystem%"=="WINDOWS" set units="%root%src\app_shortcuts.cpp" "%root%src\a
 rc /nologo /fo "pdf.res" /i "%root%src" "%root%src\pdf.rc" || exit /b 1
 cl %lesson% /nologo /I"%root%src" /std:c++20 /MP /O2 /W4 /EHsc /utf-8 /DUNICODE /D_UNICODE ^
   %units% "%root%%entry%" "%root%src\ink_engine.cpp" "%root%src\renderer.cpp" "%root%src\pdf_io.cpp" "%root%src\storage.cpp" ^
-  "%root%src\pdf_writer.cpp" "%root%src\pdf_job.cpp" "%root%src\ai_client.cpp" "%root%src\ai_panel.cpp" pdf.res /Fe:InkStudio.exe ^
+  "%root%src\pdf_writer.cpp" "%root%src\pdf_job.cpp" "%root%src\ai_client.cpp" "%root%src\ai_panel.cpp" pdf.res /Fe:orInk.exe ^
   /link /MANIFEST:EMBED /MANIFESTINPUT:"%root%src\longpath.manifest" /SUBSYSTEM:%subsystem% user32.lib gdi32.lib d3d11.lib dxgi.lib d2d1.lib dcomp.lib dwrite.lib windowscodecs.lib comdlg32.lib shell32.lib ole32.lib windowsapp.lib crypt32.lib advapi32.lib version.lib "%root%src\WebView2LoaderStatic.lib"
 if errorlevel 1 exit /b 1
 if "%subsystem%"=="CONSOLE" (
@@ -51,7 +51,7 @@ if "%subsystem%"=="CONSOLE" (
   if /i "%~1"=="ai" (
     python -I "%root%tests\ai_fixture.py" || exit /b 1
   ) else (
-    InkStudio.exe || exit /b 1
+    orInk.exe || exit /b 1
   )
   if errorlevel 1 exit /b 1
   if /i "%~1"=="lesson" (
@@ -59,6 +59,6 @@ if "%subsystem%"=="CONSOLE" (
   )
   exit /b 0
 )
-copy /y InkStudio.exe "%root%InkStudio.exe" >nul
+copy /y orInk.exe "%root%orInk.exe" >nul
 if errorlevel 1 exit /b 1
-echo Build succeeded: %root%InkStudio.exe
+echo Build succeeded: %root%orInk.exe

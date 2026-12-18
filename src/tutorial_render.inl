@@ -70,10 +70,10 @@ void Renderer::DrawTutorial(const Tutorial& t,const KeyMap* keys) {
         constexpr uint32_t lavender=0xffcbb8ff,amber=0xffffce7e,light=0xfff6f2ff;
         box({12,12,298,h-12},14,navy);
         for(float i=43;i<290;i+=22)for(float j=92;j<365;j+=22)dot(i,j,.95f,0xff574d80);
-        // InkStudio nib and wordmark.
+        // orInk nib and wordmark.
         box({36,37,68,69},9,lavender);
         stroke(45,60,57,46,4,navy);stroke(50,60,60,60,2.1f,navy);
-        text(L"InkStudio",79,52,180,brand,white);
+        text(L"orInk",79,52,180,brand,white);
         auto math=font(28,false,L"Cambria Math");
         auto curve=[&](float a,float b,float size,uint32_t c){
             for(int i=0;i<88;++i){

@@ -3,7 +3,7 @@
 namespace ink {
 
 void InkApp::UpdateTitle() {
-    std::wstring title = L"InkStudio · " + m_autosavePath;
+    std::wstring title = L"orInk · " + m_autosavePath;
     if (!m_doc.pdfPath.empty() && m_doc.pdfPages.empty())
         title += m_pdfTask.valid()
             ? L"  [正在读取底图]" : L"  [底图缺失，请用文件菜单重新关联]";
@@ -20,7 +20,7 @@ bool InkApp::RestoreAtStartup(const std::wstring& directory) {
     m_autosavePath = directory + L"\\autosave.ink";
     if (!m_lock.Acquire(m_autosavePath, m_hwnd)) {
         if (GetLastError() != ERROR_SHARING_VIOLATION)
-            MessageBoxW(m_hwnd, L"无法锁定板书，请检查目录的写入权限。", L"InkStudio", MB_ICONWARNING);
+            MessageBoxW(m_hwnd, L"无法锁定板书，请检查目录的写入权限。", L"orInk", MB_ICONWARNING);
         return false;
     }
     bool missing = GetFileAttributesW(NativePath(m_autosavePath).c_str()) == INVALID_FILE_ATTRIBUTES &&

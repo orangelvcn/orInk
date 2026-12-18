@@ -583,7 +583,7 @@ size_t BatchConflict(const std::wstring& path,size_t pages) {
 
 std::wstring SavePngDialog(HWND owner,size_t batchPages) {
     bool batch=batchPages!=0;
-    wchar_t buf[32768] = L"InkStudio-板书.png";
+    wchar_t buf[32768] = L"orInk-板书.png";
     OPENFILENAMEW ofn{};
     ofn.lStructSize = sizeof(ofn);
     ofn.hwndOwner = owner;

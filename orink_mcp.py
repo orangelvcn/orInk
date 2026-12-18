@@ -1,4 +1,4 @@
-"""InkStudio MCP stdio server for Windows. Uses only the Python standard library."""
+"""orInk MCP stdio server for Windows. Uses only the Python standard library."""
 import argparse
 import base64
 import ctypes as c
@@ -27,7 +27,7 @@ def window(pid):
     matches = []
     handle = None
     while True:
-        handle = user.FindWindowExW(None, handle, "InkStudioMainWnd", None)
+        handle = user.FindWindowExW(None, handle, "orInkMainWnd", None)
         if not handle:
             break
         current = w.DWORD()
@@ -35,7 +35,7 @@ def window(pid):
         if pid is None or pid == current.value:
             matches.append(handle)
     if not matches:
-        raise ValueError("未找到正在运行的 InkStudio。")
+        raise ValueError("未找到正在运行的 orInk。")
     if len(matches) != 1:
         raise ValueError("有多个画板，请用 --pid 指定目标进程。")
     return matches[0]
@@ -49,7 +49,7 @@ def request(payload, pid):
     buf = c.create_string_buffer(raw)
     packet = Packet(0x494e4b42, len(raw), c.cast(buf, c.c_void_p))
     result = c.c_size_t()
-    with mmap.mmap(-1, CAPACITY, tagname="Local\\InkStudio-" + token) as reply:
+    with mmap.mmap(-1, CAPACITY, tagname="Local\\orInk-" + token) as reply:
         if not user.SendMessageTimeoutW(window(pid), 0x4A, 0, c.byref(packet), 0x22, 12000, c.byref(result)):
             raise ValueError("画板未响应，请先核对当前画面再决定是否重试。")
         if not result.value:
@@ -93,7 +93,7 @@ TOOLS = {
     "insert_space": ("space", "将 y 以下的内容下移 height。单位为画面高度千分比。", obj({"view": string, "y": number, "height": number}, ["view", "y", "height"])),
     "undo_board": ("undo", "撤销本次授权中最近一次连续的 Agent 编辑。", obj({"view": string}, ["view"])),
     "get_settings": ("settings", "获取笔型、笔色、底色、压感和快捷键，不含凭据。", obj({})),
-    "configure_inkstudio": ("configure", "向教师提议更改偏好。用 get_settings 的准确动作名，字符串改主键，双元素数组改主键和备用键。单个空字符串清除两键。等待确认。", config),
+    "configure_orink": ("configure", "向教师提议更改偏好。用 get_settings 的准确动作名，字符串改主键，双元素数组改主键和备用键。单个空字符串清除两键。等待确认。", config),
     "finish_board": ("finish", "任务结束后调用，解除本次授权。", obj({})),
 }
 
@@ -107,7 +107,7 @@ def dispatch(method, params, pid):
         version = params.get("protocolVersion")
         if version not in ("2024-11-05", "2025-03-26", "2025-06-18", "2025-11-25"):
             version = "2025-06-18"
-        return {"protocolVersion": version, "capabilities": {"tools": {}}, "serverInfo": {"name": "inkstudio", "version": "1.0"}}
+        return {"protocolVersion": version, "capabilities": {"tools": {}}, "serverInfo": {"name": "orink", "version": "1.0"}}
     if method == "ping":
         return {}
     if method == "tools/list":

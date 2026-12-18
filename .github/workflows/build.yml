@@ -14,7 +14,7 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v4
 
-      - name: Build InkStudio.exe (C++20 / Direct2D)
+      - name: Build orInk.exe (C++20 / Direct2D)
         shell: cmd
         run: .\build.bat
 
@@ -29,11 +29,11 @@ jobs:
           .\build.bat audit
           .\build.bat review
 
-      - name: Upload InkStudio.exe artifact
+      - name: Upload orInk.exe artifact
         uses: actions/upload-artifact@v4
         with:
-          name: InkStudio-win64
+          name: orInk-win64
           path: |
-            InkStudio.exe
-            inkstudio_mcp.py
+            orInk.exe
+            orink_mcp.py
           if-no-files-found: error

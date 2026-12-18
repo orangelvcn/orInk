@@ -277,12 +277,12 @@ void InkApp::ShowFileMenu() {
             else if(AgentAvailable() && MessageBoxW(m_hwnd,
                 L"授权本机 Agent 读取当前板书的公开画面、翻页、书写、插空并修正自己的笔迹？\n\n"
                 L"本机其他程序也能调用。请确认板书可供分享，外部模型可能接收截图。按 Esc、落笔或切换文档结束授权。",
-                L"InkStudio · 本次任务",MB_YESNO|MB_ICONQUESTION|MB_DEFBUTTON2)==IDYES){
+                L"orInk · 本次任务",MB_YESNO|MB_ICONQUESTION|MB_DEFBUTTON2)==IDYES){
                 ++m_agentRun;m_agentEnabled=true;m_viewId.clear();ShowToast(L"本机 Agent 已授权 · Esc 接管");
             }else if(!AgentAvailable())ShowToast(L"请先结束当前操作，切到公开层并移除幕布");
             break;
         case 15:
-            if(MessageBoxW(m_hwnd,L"清除笔型、笔宽、压感等启动偏好？下次启动生效，保留自定义快捷键。",L"InkStudio",
+            if(MessageBoxW(m_hwnd,L"清除笔型、笔宽、压感等启动偏好？下次启动生效，保留自定义快捷键。",L"orInk",
                 MB_YESNO|MB_DEFBUTTON2|MB_ICONQUESTION)==IDYES)
                 ShowToast(SavePreferences(m_keys,{})?L"已清除启动偏好":L"保存设置失败");
             break;

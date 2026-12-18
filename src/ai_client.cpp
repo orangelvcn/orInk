@@ -69,9 +69,9 @@ S Validate(const Settings& s) {
 
 #ifdef AI_TEST
 // Tests use a throwaway registry key, separate even for parallel builds.
-static const S configPath=L"Software\\InkStudioTest-"+std::to_wstring(GetCurrentProcessId());
+static const S configPath=L"Software\\orInkTest-"+std::to_wstring(GetCurrentProcessId());
 #else
-static const S configPath=L"Software\\InkStudio";
+static const S configPath=L"Software\\orInk";
 #endif
 static J Serialize(const Settings& s) {
     return Obj({{L"api",Str(s.api)},{L"base",Str(s.base)},{L"key",Str(s.key)},{L"model",Str(s.model)},
@@ -81,7 +81,7 @@ static J Serialize(const Settings& s) {
 static bool Store(const J& record){
     auto json=record.Stringify();
     DATA_BLOB in{DWORD(2*json.size()),reinterpret_cast<BYTE*>(const_cast<wchar_t*>(json.c_str()))},out{};
-    if(!CryptProtectData(&in,L"InkStudio AI",nullptr,nullptr,nullptr,CRYPTPROTECT_UI_FORBIDDEN,&out))return false;
+    if(!CryptProtectData(&in,L"orInk AI",nullptr,nullptr,nullptr,CRYPTPROTECT_UI_FORBIDDEN,&out))return false;
     auto e=RegSetKeyValueW(HKEY_CURRENT_USER,configPath.c_str(),L"AI",REG_BINARY,out.pbData,out.cbData);
     LocalFree(out.pbData);return e==ERROR_SUCCESS;
 }

@@ -1,4 +1,4 @@
-// Adapted from the supplied InkStudio follow-up audit. Use build.bat audit.
+// Adapted from the supplied orInk follow-up audit. Use build.bat audit.
 // Test data is synthetic. Each run needs a new folder for the test executable.
 #include "../src/pdf_io.h"
 #include <fstream>

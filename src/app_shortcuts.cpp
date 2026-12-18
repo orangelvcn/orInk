@@ -6,9 +6,9 @@
 namespace ink {
 namespace {
 #ifdef INK_TEST_APP
-const std::wstring shortcutPath=L"Software\\InkStudioKeyTest-"+std::to_wstring(GetCurrentProcessId());
+const std::wstring shortcutPath=L"Software\\orInkKeyTest-"+std::to_wstring(GetCurrentProcessId());
 #else
-const std::wstring shortcutPath=L"Software\\InkStudio";
+const std::wstring shortcutPath=L"Software\\orInk";
 #endif
 // A single registry write commits all changes. Use stable IDs rather than display order.
 struct SavedKeys {
@@ -88,7 +88,7 @@ bool ExportKeys(const std::wstring& path,const KeyMap& map){
 bool TransferKeys(HWND owner,KeyMap& map,bool importing,std::wstring& note)try{
     wchar_t path[32768]{};OPENFILENAMEW dialog{sizeof(dialog)};
     dialog.hwndOwner=owner;dialog.lpstrFile=path;dialog.nMaxFile=ARRAYSIZE(path);
-    dialog.lpstrFilter=L"InkStudio 快捷键 (*.json)\0*.json\0\0";dialog.lpstrDefExt=L"json";
+    dialog.lpstrFilter=L"orInk 快捷键 (*.json)\0*.json\0\0";dialog.lpstrDefExt=L"json";
     dialog.Flags=OFN_NOCHANGEDIR|OFN_EXPLORER|OFN_PATHMUSTEXIST|(importing?OFN_FILEMUSTEXIST:OFN_OVERWRITEPROMPT);
     if(importing){
         if(!GetOpenFileNameW(&dialog))return true;
